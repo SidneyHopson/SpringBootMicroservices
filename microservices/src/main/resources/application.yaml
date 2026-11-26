@@ -1,8 +1,24 @@
 server:
   port: 8081
 spring:
+  datasource:
+    hikari:
+      jdbc-url: jdbc:postgresql://localhost:5432/project_service_db
+      username: ${application.app-security.application-username}
+      password: ${application.app-security.application-password}
+      pool-size: 10
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+      continue-on-error: false
   application:
-    name: microservicesg
+    name: microservices
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+application:
+  app-security:
+    application-username: admin
+    application-password: admin
