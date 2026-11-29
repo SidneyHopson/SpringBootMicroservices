@@ -4,6 +4,7 @@ spring:
   datasource:
     hikari:
       jdbc-url: jdbc:postgresql://localhost:5432/project_service_db
+      # Username and password are required here to initialize the DB at startup
       username: ${application.app-security.application-username}
       password: ${application.app-security.application-password}
       pool-size: 10

@@ -11,18 +11,19 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import com.shopson.microservices.security.AppSecuritySettings;
 
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 import lombok.extern.log4j.Log4j2;
 
 @Log4j2 
 @Configuration
 @ConfigurationProperties("spring.datasource.hikari")
-@Getter
-@Setter
 public class DataSourceConfig extends HikariConfig {
 
+    /**
+     * configures the data source to use the username and password from the AppSecuritySettings, 
+     * so that credentials can be centrally managed
+     * @param appSecuritySettings
+     * @return
+     */
     protected HikariConfig configure(AppSecuritySettings appSecuritySettings) {
         log.info("Configuring DataSource");
         HikariConfig hikariConfig = new HikariConfig();

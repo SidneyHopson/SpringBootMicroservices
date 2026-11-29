@@ -15,5 +15,9 @@ public class UserMapper extends DtoMapper<UserDto> {
             registerSetter(ColumnMappingEnum.USER_ID.getDbAlias(), UserDto::setUserId);
             registerSetter(ColumnMappingEnum.USERNAME.getDbAlias(), UserDto::setUserName);
             registerSetter(ColumnMappingEnum.EMAIL_ADDRESS.getDbAlias(), UserDto::setEmailAddress);
+
+            registerGetter(ColumnMappingEnum.USER_ID.getDbAlias(), UserDto::getUserId);
+            registerGetter(ColumnMappingEnum.USERNAME.getDbAlias(), UserDto::getUserName);
+            registerGetter(ColumnMappingEnum.EMAIL_ADDRESS.getDbAlias(), UserDto::getEmailAddress);
     }
 }
